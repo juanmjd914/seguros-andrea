@@ -1,0 +1,87 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Poppins", sans-serif;
+  --font-sans: "Inter", sans-serif;
+
+  /* Azul de marca Andrea */
+  --color-andrea: #3169a2;
+  --color-andrea-deep: #183557;
+  --color-andrea-light: #5b8fc9;
+  --color-andrea-sky: #e8f1fa;
+
+  /* Acentos multicolor (referencia cotizanuevamasvida.cl) */
+  --color-acc-orange: #f4a261;
+  --color-acc-purple: #7b5ea7;
+  --color-acc-green: #2a9d8f;
+  --color-acc-cyan: #38bdf8;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply antialiased overflow-x-hidden bg-white text-slate-800;
+    font-family: "Inter", sans-serif;
+  }
+  ::selection {
+    background: #3169a2;
+    color: white;
+  }
+}
+
+/* Gradiente animado para palabras destacadas */
+.andrea-gradient-text {
+  background: linear-gradient(135deg, #3169a2 0%, #38bdf8 50%, #2a9d8f 100%);
+  background-size: 200% 200%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: gradient-shift 6s ease-in-out infinite;
+}
+
+@keyframes gradient-shift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Brillo pulsante para CTAs principales (verde WhatsApp) */
+.andrea-cta-glow {
+  box-shadow: 0 0 0 0 rgba(42, 157, 143, 0.55);
+  animation: cta-pulse 2.5s ease-in-out infinite;
+}
+
+@keyframes cta-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(42, 157, 143, 0.55); }
+  70% { box-shadow: 0 0 0 14px rgba(42, 157, 143, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(42, 157, 143, 0); }
+}
+
+/* Ocultar scrollbar en filas con scroll horizontal (mobile) */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* Carrusel infinito (marquee) para los logos de aseguradoras */
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 35s linear infinite;
+}
+.marquee-mask {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+}
+.marquee-group:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track { animation: none; }
+}
